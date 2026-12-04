@@ -25,8 +25,10 @@
 ./gradlew assembleDebug      # app/build/outputs/apk/debug/app-debug.apk
 ```
 
-- **debug 变体的包名是 `com.gkid.gkidshow.test`**，和音箱上的正式版互不影响，可以并存。
-  在 Android Studio 里直接点 Run 装的是这个，只适合调界面；要让磁贴打开的那份生效，用下面的 `install.sh`。
+- **debug 和 release 是同一个包名、同一把签名**：Android Studio 里直接点 Run 就会覆盖音箱上正在用的那份，
+  改完代码马上能看到效果。前提是音箱上已经用 `install.sh` 装过一次——在那之前包名还属于
+  vendor 里的英语绘本，签名不同，装不上。
+  如果想要一个和正式版并存的测试版，给 debug 加上 `applicationIdSuffix` 并改用 debug 签名即可。
 - 包名、版本、签名、lint 配置都在 `app/build.gradle.kts`。
 - **隐藏更多应用**：把包名加进 `app/src/main/res/values/arrays.xml`
   （包名用 `adb shell pm list packages -f` 查），然后 `bash install.sh --no-reboot`。
