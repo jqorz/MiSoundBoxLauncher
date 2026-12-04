@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  App list for the stock XiaoAi LX04 launcher.
+
+  The application id is set in app/build.gradle.kts and is deliberate: the launcher's
+  "英语绘本" tile is hard-wired to start whatever package is called com.gkid.gkidshow
+  (the retired GKID app), so this app answers to that name. The versionCode is maximal
+  so that the launcher's app-store check (installed version >= store version) always
+  lets the tile start it. See README.md.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_app"
+        android:label="@string/app_name"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

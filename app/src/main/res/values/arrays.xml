@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Apps that must not show up in the list. Add one <item> per package name
+  (the package name is shown by "adb shell pm list packages -f"), then rebuild
+  and install again. This app itself and apps without a launcher entry are
+  always left out.
+-->
+<resources>
+    <string-array name="hidden_apps">
+        <item>com.xiaomi.micolauncher</item>
+        <item>com.xiaoxun.xun</item>
+    </string-array>
+</resources>
